@@ -2,30 +2,30 @@
 
 ```mermaid
 flowchart TD
-    subgraph User["Пользователь"]
-        A1[Войти в систему]
-        A2[Добавить элемент]
-        A3[Удалить элемент]
-        A4[Редактировать элемент]
-        A5[Применить фильтр]
-        A6[Сбросить фильтр]
-        A7[Сортировать по возрастанию]
-        A8[Сортировать по убыванию]
+    subgraph User["User"]
+        A1[Login]
+        A2[Add item]
+        A3[Delete item]
+        A4[Edit item]
+        A5[Apply filter]
+        A6[Reset filter]
+        A7[Sort ascending]
+        A8[Sort descending]
     end
     
-    subgraph Admin["Администратор"]
-        B1[Войти в систему]
-        B2[Посмотреть список пользователей]
-        B3[Удалить пользователя]
-        B4[Посмотреть статистику]
+    subgraph Admin["Admin"]
+        B1[Login]
+        B2[View users list]
+        B3[Delete user]
+        B4[View statistics]
     end
     
-    subgraph System["Система TextFilter"]
-        C1[Авторизация]
-        C2[Управление списком]
-        C3[Фильтрация]
-        C4[Сортировка]
-        C5[Управление пользователями]
+    subgraph System["TextFilter System"]
+        C1[Authorization]
+        C2[List management]
+        C3[Filtering]
+        C4[Sorting]
+        C5[User management]
     end
     
     User --> System
