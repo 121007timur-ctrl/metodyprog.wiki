@@ -2,31 +2,31 @@
 
 ```mermaid
 flowchart TD
-    subgraph User["User"]
-        A1[Login]
-        A2[Add item]
-        A3[Delete item]
-        A4[Edit item]
-        A5[Apply filter]
-        A6[Reset filter]
-        A7[Sort ascending]
-        A8[Sort descending]
-    end
+    User1(["👤 User"])
+    Admin1(["👑 Admin"])
     
-    subgraph Admin["Admin"]
-        B1[Login]
-        B2[View users list]
-        B3[Delete user]
-        B4[View statistics]
-    end
+    User1 --> UC1
+    User1 --> UC2
+    User1 --> UC3
+    User1 --> UC4
+    User1 --> UC5
+    User1 --> UC6
+    User1 --> UC7
+    User1 --> UC8
     
-    subgraph System["TextFilter System"]
-        C1[Authorization]
-        C2[List management]
-        C3[Filtering]
-        C4[Sorting]
-        C5[User management]
-    end
+    Admin1 --> UC9
+    Admin1 --> UC10
+    Admin1 --> UC11
+    Admin1 --> UC1
     
-    User --> System
-    Admin --> System
+    UC1(("Login"))
+    UC2(("Add item"))
+    UC3(("Delete item"))
+    UC4(("Edit item"))
+    UC5(("Apply filter"))
+    UC6(("Reset filter"))
+    UC7(("Sort ascending"))
+    UC8(("Sort descending"))
+    UC9(("View users list"))
+    UC10(("Delete user"))
+    UC11(("View statistics"))
