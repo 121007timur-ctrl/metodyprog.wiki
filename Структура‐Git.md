@@ -1,67 +1,67 @@
-# Структура Git репозитория
+# Структура Git
 
-## Что такое Git репозиторий?
+## Схема веток
 
-Git репозиторий — это хранилище всех файлов проекта и полной истории изменений.
+![Ветки](images/git_branches.png)
 
-## Три состояния файла в Git
+| Ветка | Назначение | Кто пишет |
+|-------|------------|-----------|
+| `main` | Стабильная версия для сдачи. Изменения — только через Pull Request | все, через PR |
+| `develop` | Интеграция готовых задач перед `main` | все, через PR |
+| `feature/client-update` | Клиент: окна, синглтон | Насыров Тимур |
+| `feature/dalakov` | Вариант 4, UnitTest, Doxygen, UML, тест-кейсы | Далаков Аслан |
+| `feature/<задача>` | Новая задача участника | автор задачи |
+| `hotfix/<ошибка>` | Срочное исправление в `main` | любой |
 
-| Состояние | Описание | Команда |
-|-----------|----------|---------|
-| Working Directory | Файлы на вашем компьютере | git status |
-| Staging Area | Файлы, подготовленные к коммиту | git add file |
-| Local Repository | Коммиты, сохранённые локально | git commit -m "message" |
-| Remote Repository | Коммиты на GitHub сервере | git push |
+```mermaid
+gitGraph
+    commit id: "Create README"
+    commit id: "client + server"
+    branch develop
+    commit id: "сервер (Аким)"
+    checkout main
+    branch feature/client-update
+    commit id: "клиент (Тимур)"
+    checkout main
+    commit id: "Doxygen workflow"
+    branch feature/dalakov
+    commit id: "Вариант 4"
+    commit id: "UnitTest"
+    commit id: "Doxygen"
+    commit id: "UML + тест-кейсы"
+    checkout main
+    merge feature/dalakov id: "PR"
+```
 
-## Структура репозитория metodyprog
+## Структура репозитория
 
-- .github/workflows/doxygen.yml - GitHub Actions
-- client/main.cpp - Точка входа клиента
-- client/client.pro - Qt проект
-- server/ - Серверная часть
-- test-cases/01_menu_test_cases.md - Тесты меню
-- test-cases/02_list_elements_test_cases.md - Тесты списков
-- test-cases/03_filters_test_cases.md - Тесты фильтров
-- test-cases/04_sorting_test_cases.md - Тесты сортировки
-- tests/test_filter.cpp - Юнит-тесты
-- tests/README.md - Инструкция по тестам
-- Doxyfile - Настройки документации
-- README.md - Главный файл проекта
-- test-plan.md - Стратегия тестирования
-- report.md - Отчёт о работе
+```
+metodyprog/
+├── .github/workflows/
+│   ├── tests.yml          # CI: сборка и запуск юнит-тестов
+│   └── doxygen.yml        # CI: документация, 0 предупреждений, gh-pages
+├── server/                # сервер: MyTcpServer, Database, server_functions, newton
+├── client/                # клиент: AUTHregForm, MainWindow, ClientAPI, functionclient
+│   ├── test/              # тесты Тимура
+│   └── test_case/         # тест-кейс и дефект клиента (xlsx)
+├── tests/                 # юнит-тесты Qt Test (tests.pro)
+├── docs/
+│   ├── mainpage.md        # главная страница Doxygen
+│   ├── uml/               # PlantUML-исходники и PNG диаграмм
+│   └── testing/           # тест-кейсы и дефекты (xlsx)
+├── test-cases/            # чек-лист и тест-кейсы (md)
+├── bin/                   # собранные exe
+├── Doxyfile               # конфигурация Doxygen
+├── test-plan.md           # тест-план
+└── README.md
+```
 
-## Ветки в проекте
+## Три состояния файла
 
-- main - Стабильная версия
-- develop - Интеграция фич
-- feature/test-cases - Тест-кейсы
+| Состояние | Команда перехода |
+|-----------|------------------|
+| Рабочая папка → индекс | `git add <файл>` |
+| Индекс → локальный репозиторий | `git commit -m "сообщение"` |
+| Локальный → GitHub | `git push` |
 
-## Как создать новую ветку
-
-git checkout -b feature/название
-
-## Как переключиться между ветками
-
-git checkout main
-git checkout develop
-
-## Как отправить ветку на GitHub
-
-git push origin feature/название
-
-## Правила работы с ветками
-
-1. Не пушить напрямую в main и develop
-2. Любые изменения через Pull Request
-3. PR проверяет минимум один участник
-
-## Полезные команды Git
-
-git branch - Показать все ветки
-git checkout -b name - Создать ветку и переключиться
-git branch -d name - Удалить ветку локально
-git status - Показать статус файлов
-git add . - Добавить все файлы
-git commit -m "msg" - Создать коммит
-git push - Отправить на GitHub
-git pull - Скачать изменения
+Порядок работы с ветками — на странице [Работа с Git](Работа-с-GIT).
