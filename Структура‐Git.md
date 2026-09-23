@@ -18,7 +18,7 @@ gitGraph
     commit id: "Create README"
     commit id: "client + server"
     branch develop
-    commit id: "сервер (Аким)"
+    commit id: "сервер (Тимур)"
     checkout main
     branch feature/client-update
     commit id: "клиент (Тимур)"
